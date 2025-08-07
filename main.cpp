@@ -88,6 +88,7 @@ Eigen::VectorXd sparse_product(
 
 int main(int argc, char * argv[])
 {
+  std::cout<<"CC: "<<CC<<std::endl;
   const auto & tictoc = []()
   {
     static double t_start = igl::get_seconds();
@@ -136,7 +137,7 @@ int main(int argc, char * argv[])
   }
   printf("    gen: %g\n",tictoc());
   {
-    std::string compiler = "clang++ -O3 -DNDEBUG -std=c++14 -march=native -ffast-math ";
+    std::string compiler = STR(CC<<" -O3 -DNDEBUG -std=c++14 -march=native -ffast-math ");
     std::string output = STR("-dynamiclib -flat_namespace -o "+dylib+" ");
     std::string includes = STR("-I"<<EIGEN_INCLUDE_DIR<<" ");
     std::string cmd = compiler+includes+output+cpp;
